@@ -66,7 +66,8 @@
                                 <label class="font-weight-bold">Pilih Bulan</label>
 
                                 <select name="bulan" class="form-control" required>
-                                    <option value="semua" {{ $bulan == 'semua' ? 'selected' : '' }}>
+                                    <option value="semua"
+                                        {{ (string) $bulan === 'semua' ? 'selected' : '' }}>
                                         Seluruh Bulan
                                     </option>
 
