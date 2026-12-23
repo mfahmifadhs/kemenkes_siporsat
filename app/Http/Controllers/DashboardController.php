@@ -17,33 +17,33 @@ class DashboardController extends Controller
 {
     public function index(Request $request)
     {
-        $tahun = $request->input('tahun', now()->year);
-        $bulan = $request->input('bulan', now()->month);
+        dd($request->all());
+        $tahun = request('tahun', now()->year);
 
-        $query = Usulan::query()
-            ->whereYear('created_at', $tahun);
-
-        if ($bulan != 'semua') {
-            $query->whereMonth('created_at', $bulan);
+        if ($request->bulan == 'semua') {
+            $usulan = Usulan::query()
+                ->whereYear('created_at', $tahun)
+                ->get();
+        } else {
+            $bulan = request('bulan', now()->month);
+            $usulan = Usulan::query()
+                ->whereYear('created_at', $tahun)
+                ->when($bulan, function ($query) use ($bulan) {
+                    $query->whereMonth('created_at', $bulan);
+                })
+                ->get();
         }
-
-        $usulan = $query->get();
 
         // Data lainnya tetap seperti sebelumnya
         $aadb = Aadb::get();
         $atk  = Atk::get();
         $role = Auth::user()->role_id;
 
-        if ($role != 4) {
-            return view('pages.index', compact(
-                'usulan',
-                'atk',
-                'aadb',
-                'tahun',
-                'bulan'
-            ));
-        }
 
-        return view('pages.user', compact('aadb', 'atk'));
+        if ($role != 4) {
+            return view('pages.index', compact('usulan', 'atk', 'aadb', 'tahun', 'bulan'));
+        } else {
+            return view('pages.user', compact('aadb', 'atk'));
+        }
     }
 }
