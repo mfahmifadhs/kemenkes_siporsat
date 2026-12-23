@@ -22,12 +22,11 @@ class DashboardController extends Controller
 
         $usulan = Usulan::query()
             ->whereYear('created_at', $tahun)
-            ->when($bulan != 'semua', function ($query) use ($bulan) {
+            ->when($bulan !== 'semua', function ($query) use ($bulan) {
                 $query->whereMonth('created_at', $bulan);
             })
             ->get();
 
-        // Data lainnya
         $aadb = Aadb::get();
         $atk  = Atk::get();
         $role = Auth::user()->role_id;
@@ -40,8 +39,8 @@ class DashboardController extends Controller
                 'tahun',
                 'bulan'
             ));
-        } else {
-            return view('pages.user', compact('aadb', 'atk'));
         }
+
+        return view('pages.user', compact('aadb', 'atk'));
     }
 }
