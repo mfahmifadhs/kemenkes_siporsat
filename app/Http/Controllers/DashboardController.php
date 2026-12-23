@@ -18,19 +18,18 @@ class DashboardController extends Controller
     public function index(Request $request)
     {
         $tahun = $request->input('tahun', now()->year);
-        $bulan = $request->input('bulan', (string) now()->month);
+        $bulan = $request->input('bulan', now()->month);
 
-        $bulan = (string) $bulan;
-
-        $usulan = Usulan::query()
+        $query = Usulan::query()
             ->whereYear('created_at', $tahun);
 
-        if ($bulan !== 'semua') {
-            $usulan->whereMonth('created_at', (int) $bulan);
+        if ($bulan != 'semua') {
+            $query->whereMonth('created_at', $bulan);
         }
 
-        $usulan = $usulan->get();
+        $usulan = $query->get();
 
+        // Data lainnya tetap seperti sebelumnya
         $aadb = Aadb::get();
         $atk  = Atk::get();
         $role = Auth::user()->role_id;
