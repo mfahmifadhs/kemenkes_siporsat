@@ -17,7 +17,7 @@ class DashboardController extends Controller
 {
     public function index(Request $request)
     {
-        dd($request->all());
+        // dd($request->all());
         $tahun = request('tahun', now()->year);
 
         if ($request->bulan == 'semua') {
