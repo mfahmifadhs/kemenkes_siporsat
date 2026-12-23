@@ -66,9 +66,13 @@
                                 <label class="font-weight-bold">Pilih Bulan</label>
 
                                 <select name="bulan" class="form-control" required>
+                                    <option value="semua" {{ $bulan == 'semua' ? 'selected' : '' }}>
+                                        Seluruh Bulan
+                                    </option>
+
                                     @foreach (range(1, 12) as $i)
                                     <option value="{{ $i }}"
-                                        {{ (int) $bulan === $i ? 'selected' : '' }}>
+                                        {{ (string) $bulan === (string) $i ? 'selected' : '' }}>
                                         {{ \Carbon\Carbon::create()->month($i)->translatedFormat('F') }}
                                     </option>
                                     @endforeach
