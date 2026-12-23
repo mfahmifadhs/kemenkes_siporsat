@@ -79,7 +79,7 @@
                                 <label class="font-weight-bold">Pilih Tahun</label>
 
                                 <select name="tahun" class="form-control" required>
-                                    @foreach (range(now()->year, now()->year - 5) as $th)
+                                    @foreach (range(now()->year, now()->year - 3) as $th)
                                     <option value="{{ $th }}"
                                         {{ (int) $tahun === $th ? 'selected' : '' }}>
                                         {{ $th }}
