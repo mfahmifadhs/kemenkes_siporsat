@@ -31,7 +31,7 @@
 
                     <i class="far fa-calendar-alt mr-2"></i>
 
-                    {{ \Carbon\Carbon::createFromDate($tahun, $bulan ?: now()->month, 1)->translatedFormat('F Y') }}
+                    {{ \Carbon\Carbon::createFromDate($tahun, $bulan !== 'semua' ? $bulan : now()->month, 1)->translatedFormat('F Y') }}
 
                     <i class="fas fa-chevron-down ml-2"></i>
                 </button>
